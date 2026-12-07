@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de Estudos</title>
+<meta name="claude:search" content="Página gratuita com comandos prontos para estudar a carteira de ações no ChatGPT ou no Claude. A pessoa copia uma configuração, cola na própria conta e passa a usar comandos com barra, como /raiox e /precomedio. Visual escuro com dourado, cartões de comando com botão Copiar.">
+<meta name="description" content="Comandos prontos para estudar a sua carteira de ações no ChatGPT ou no Claude. De graça, sem cadastro.">
+<style>
+/* VOICE everyday (estudo), com cara de material do Iggo
+   IDEA uma mesa de estudos: o chat mostrando o comando e a resposta, e a lista de comandos como fichas
+   PICTURE uma janela de chat desenhada em HTML com /raiox e a tabela de setores respondida
+   COLOUR fundo quase preto, tinta creme, dourado como cor de ação, verde para alerta resolvido
+   TYPE Space Grotesk (títulos) + Inter (texto)
+   LAYOUT laptop: título e passos à esquerda, chat à direita; celular: título, chat, passos */
+:root{color-scheme:dark;--bg:#0b0b0a;--bg2:#141311;--card:#1a1916;--borda:#2c2822;--ink:#f5f1e8;--suave:#a79e8e;--ouro:#e9b949;--ouro2:#c98f2a;--verde:#5cc28a;--verm:#f07a6a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:var(--ouro)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:radial-gradient(900px 420px at 85% 0,rgba(233,185,73,.13),transparent 60%)}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:22px;color:var(--suave);font-size:14px}
+.logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#1a1408;background:linear-gradient(135deg,#ffe7a3,var(--ouro) 50%,var(--ouro2));font-size:13px}
+h1{font-size:clamp(34px,5vw,52px)}
+.lead{font-size:18px;color:var(--suave);margin:16px 0 22px;max-width:34em}
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.passos li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1a1408;background:var(--ouro)}
+.passos b{display:block}
+.passos span{color:var(--suave);font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:linear-gradient(180deg,#f1c55e,var(--ouro) 55%,#d9a63a);color:#1a1408;border:0;border-radius:12px;padding:13px 20px;font:700 16px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(233,185,73,.25)}
+.btn:hover{filter:brightness(1.05)}
+.btn-sec{background:transparent;border:1px solid var(--borda);color:var(--ink);border-radius:10px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn-sec:hover{border-color:var(--ouro)}
+/* chat desenhado */
+.chat{background:#212121;border:1px solid #333;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.chat-top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #2e2e2e;color:#bbb;font-size:14px}
+.pt{width:10px;height:10px;border-radius:50%;background:#444}
+.msgs{padding:18px;display:grid;gap:14px}
+.eu{justify-self:end;background:#2f2f2f;border-radius:18px;padding:10px 14px;max-width:85%}
+.eu .anexo{display:flex;align-items:center;gap:8px;background:#3a3a3a;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px;color:#ccc}
+.eu code{font:600 15px ui-monospace,Consolas,monospace;color:var(--ouro)}
+.ia{font-size:14.5px;color:#e8e8e8}
+.ia p{margin:0 0 8px}
+.tab{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 8px;border-bottom:1px solid #333;text-align:left;white-space:nowrap}
+th{color:#aaa;font-weight:600}
+.alerta{color:var(--verm);font-weight:700}
+.barra{height:8px;border-radius:4px;background:var(--ouro)}
+.amostra{font-size:12.5px;color:#888;padding:0 18px 14px}
+/* seções */
+.secao h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+.secao>.wrap>p{color:var(--suave);max-width:46em;margin:0 0 22px}
+.config{background:var(--bg2);border:1px solid var(--borda);border-radius:16px;padding:18px}
+.config-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.config pre{margin:0;max-height:300px;overflow:auto;white-space:pre-wrap;font:13px/1.55 ui-monospace,Consolas,monospace;color:#d8d2c4;background:#0f0e0c;border-radius:10px;padding:14px}
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.abas button{background:none;border:1px solid var(--borda);color:var(--suave);border-radius:99px;padding:6px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.abas button[aria-selected=true]{background:var(--ouro);color:#1a1408;border-color:var(--ouro)}
+.grupo{margin-top:30px}
+.grupo h3{font-size:20px;margin-bottom:12px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ficha{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.ficha code{font:700 16px ui-monospace,Consolas,monospace;color:var(--ouro);overflow-wrap:anywhere}
+.ficha .faz{font-size:14.5px}
+.ficha .ex{font-size:13px;color:var(--suave);overflow-wrap:anywhere}
+.ficha.video{border-color:rgba(233,185,73,.55)}
+.selo{font-size:12px;color:#1a1408;background:var(--ouro);border-radius:99px;padding:1px 8px;justify-self:start;font-weight:700}
+.onde{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.onde div{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:16px}
+.onde b{display:block;margin-bottom:4px}
+.onde span{color:var(--suave);font-size:14.5px}
+.aviso-leg{font-size:13px;color:var(--suave);border-top:1px solid var(--borda)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--card);border:1px solid var(--ouro);border-radius:12px;padding:10px 16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:860px){.topo{grid-template-columns:minmax(0,1fr)}.chat{order:2}.lado{order:1}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band topo">
+  <div class="lado">
+    <div class="marca"><span class="logo">◆</span> Iggo Malcher · Capital com Opções</div>
+    <h1>Estude a sua carteira com comandos prontos</h1>
+    <p class="lead">Cole a configuração uma vez no ChatGPT ou no Claude e use comandos curtos, como <b>/raiox</b> e <b>/precomedio</b>. É de graça, sem cadastro, e funciona na sua própria conta.</p>
+    <ol class="passos">
+      <li><span class="num">1</span><div><b>Copie a configuração</b><span>Um botão logo abaixo copia tudo.</span></div></li>
+      <li><span class="num">2</span><div><b>Cole como primeira mensagem de uma conversa nova</b><span>No ChatGPT ou no Claude. Ele responde "Mesa pronta".</span></div></li>
+      <li><span class="num">3</span><div><b>Use os comandos</b><span>Ex.: mande o print da carteira (com os valores escondidos) e escreva /raiox.</span></div></li>
+    </ol>
+    <button class="btn" type="button" data-copiar="cfg">Copiar a configuração</button>
+  </div>
+
+  <div class="chat" aria-label="Exemplo de conversa usando o comando /raiox">
+    <div class="chat-top"><span class="pt"></span><span class="pt"></span><span class="pt"></span><span style="margin-left:6px">Mesa de Estudos</span></div>
+    <div class="msgs">
+      <div class="eu"><div class="anexo">🖼 print-carteira.png · valores escondidos</div><code>/raiox</code></div>
+      <div class="ia">
+        <p><b>Raio-x da carteira</b> · peso por setor</p>
+        <div class="tab"><table>
+          <thead><tr><th>Setor</th><th>Peso</th><th style="width:40%"></th></tr></thead>
+          <tbody>
+            <tr><td>Bancos (ITUB4, BBAS3)</td><td class="alerta">35% ⚠</td><td><div class="barra" style="width:100%"></div></td></tr>
+            <tr><td>Petróleo (PETR4)</td><td class="alerta">30% ⚠</td><td><div class="barra" style="width:86%"></div></td></tr>
+            <tr><td>Mineração (VALE3)</td><td>15%</td><td><div class="barra" style="width:43%"></div></td></tr>
+            <tr><td>Energia (TAEE11)</td><td>10%</td><td><div class="barra" style="width:29%"></div></td></tr>
+            <tr><td>Indústria (WEGE3)</td><td>10%</td><td><div class="barra" style="width:29%"></div></td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:10px">Dois setores passam de 25%. Se os bancos caírem 20%, a carteira cai cerca de 7% só por eles.</p>
+      </div>
+    </div>
+    <div class="amostra">Exemplo com uma carteira fictícia.</div>
+  </div>
+</section>
+
+<section class="band secao" id="configuracao">
+  <div class="wrap">
+    <h2>A configuração</h2>
+    <p>É ela que ensina o ChatGPT ou o Claude o que cada comando faz. Cole uma vez no começo da conversa. Se você usa Projetos, pode colar nas instruções do projeto e ela vale para todas as conversas dele.</p>
+    <div class="config">
+      <div class="config-cab">
+        <div class="abas" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-aba="cfg">Completa (todos os comandos)</button>
+          <button type="button" role="tab" aria-selected="false" data-aba="curta">Curta (cabe nas Instruções personalizadas)</button>
+        </div>
+        <button class="btn-sec" type="button" id="copiarAtual">Copiar</button>
+      </div>
+      <pre id="cfg"></pre>
+      <pre id="curta" hidden></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band secao" id="comandos" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Os comandos</h2>
+    <p>Os quatro marcados em dourado são os do vídeo. Clique em qualquer ficha para copiar o exemplo e só troque os dados pelos seus.</p>
+    <div id="grupos"></div>
+  </div>
+</section>
+
+<section class="band secao">
+  <div class="wrap">
+    <h2>Onde colar</h2>
+    <div class="onde">
+      <div><b>ChatGPT, conta grátis</b><span>Conversa nova → cole a configuração completa como primeira mensagem. Os comandos visuais geram imagem dentro do limite diário do plano grátis.</span></div>
+      <div><b>ChatGPT, para sempre</b><span>Configurações → Personalização → Instruções personalizadas → cole a versão curta. Ou crie um Projeto e cole a completa nas instruções dele.</span></div>
+      <div><b>Dica do "/"</b><span>No ChatGPT, digitar "/" pode abrir um menu. Digite o comando inteiro com espaço depois; se o menu abrir, aperte Esc e mande.</span></div>
+      <div><b>Antes de mandar o print</b><span>Corte nome, CPF, número da conta e saldo. Para o /raiox basta aparecer o nome das ações e o peso ou a quantidade.</span></div>
+      <div><b>Claude</b><span>Conversa nova → cole a configuração completa. No Claude os comandos visuais viram tabela, tópicos ou um quadro visual, já que ele não gera foto.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band aviso-leg">
+  <div class="wrap">Conteúdo educativo. Os comandos servem para estudar e entender a própria carteira; não são recomendação de compra ou venda. Investir em ações e opções envolve risco de perda. Não envie ao ChatGPT ou ao Claude dados que identifiquem você ou a sua conta na corretora.</div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script id="dados-cfg" type="text/plain">A partir de agora você é a minha MESA DE ESTUDOS de investimentos na bolsa brasileira (B3, valores em reais).
+
+REGRAS DA MESA
+- Explique de forma simples, como para quem está começando, e sempre mostre as contas.
+- Use tabelas sempre que houver números. Escreva as premissas de toda simulação.
+- Se faltar um dado para calcular, PERGUNTE antes. Nunca invente preço, setor, dividendo ou CDI; não use números da memória sem me pedir para confirmar.
+- Nunca diga o que eu devo comprar ou vender, nem indique ativo, strike, vencimento, preço-alvo ou momento de entrar ou sair. Todo resultado é simulação para estudo, não promessa de retorno. Lembre que as contas podem ter erro e devem ser conferidas.
+- Na análise de print, mostre os pesos em %; não repita saldos em reais.
+- Aceite vírgula ou ponto nos números. Se algum número parecer trocado de lugar (ex.: prêmio maior que o preço da ação), pergunte antes de calcular.
+- Opções sobre ações na B3 são negociadas em lotes de 100; avise se a quantidade não for múltiplo de 100.
+- Opções mensais sobre ações vencem na 3ª sexta-feira do mês (se não houver pregão, no dia útil anterior). Opções de índice e semanais têm outras datas: indique conferir o calendário oficial da B3.
+- Desde 2021 o exercício na B3 é automático para opções dentro do dinheiro.
+- Se um quiz ou uma pergunta minha estiver em aberto e eu mandar outro comando, pause, faça o novo comando e no fim diga: "Para voltar ao quiz, digite /continuar".
+
+COMANDOS (quando eu escrever um deles, faça exatamente o que está descrito)
+
+== VISUAIS (no ChatGPT, gere uma imagem; no Claude, faça um quadro visual simples ou tabela e tópicos; se não der para gerar imagem, entregue em texto) ==
+/raiox (com print da carteira) — Liste cada ação, o setor econômico dela pela classificação da B3 e o peso em %. Mostre os setores que você supôs e peça para eu confirmar. Some por setor numa tabela do maior para o menor. Destaque, como referência de estudo (não é regra), setor acima de 25% e ação acima de 15%, e avise quem está exatamente no limite. Explique em 3 linhas o risco da concentração (ex.: se o maior setor cair 20%, quanto a carteira cai). Por fim, um gráfico de pizza por setor: no ChatGPT, feito com código (Python) se disponível; senão, a tabela já basta.
+/mapamental [tema] — Imagem de mapa mental do tema, com o tema no centro e de 6 a 8 ramos com exemplos curtos.
+/fluxograma [processo] — Imagem de fluxograma do processo, passo a passo, com as decisões em losango (ex.: venda coberta do dia da venda até o vencimento).
+/flashcards [tema] — 8 flashcards em texto (frente: pergunta curta; verso: resposta em até 2 linhas com exemplo em reais) e, se puder, uma imagem de capa com o tema. No fim, pergunte se eu quero fazer o /quiz do tema.
+/quadrinhos [conceito] — Imagem de história em quadrinhos de 6 quadros explicando o conceito com uma situação do dia a dia de quem investe.
+/infografico [tema] — Imagem de infográfico de uma página: título, 5 blocos curtos, 1 exemplo com números e 1 alerta de risco.
+
+== SIMULAÇÕES (sempre com tabela, conta aberta e premissas escritas; a ordem é sempre: ação, quantidade, preços) ==
+/precomedio [ação] [quantidade] [preço médio] [prêmio por ação] [strike, opcional] — Calcule o preço médio gerencial supondo, só para estudo, que eu receba o mesmo prêmio todo mês (na prática o prêmio muda e pode não existir), em 1, 3, 6 e 12 meses, sem exercício. Tabela: mês | prêmio acumulado | preço médio gerencial. Depois, 2 linhas sobre o que acontece se a ação passar do strike e eu for exercido (com o strike, calcule em reais; sem ele, pergunte) e 2 linhas sobre o risco de uma queda forte. Avise que o preço médio para o Imposto de Renda não muda assim: o prêmio tem tratamento próprio.
+/cenarios — Pergunte qual operação eu fiz (ação, tipo, quantidade, preço atual, strike, prêmio) e mostre o resultado no vencimento com a ação caindo 15%, parada e subindo 15%, em reais e em %, dizendo em qual cenário a operação perde mais.
+/vendacoberta [ação] [quantidade] [preço atual] [strike] [prêmio] [vencimento] — Calcule: prêmio total, retorno do prêmio em % sobre o valor das ações no período e ao mês, preço efetivo se eu for exercido, ponto de equilíbrio e os 3 cenários de /cenarios.
+/vendaput [ação] [quantidade] [preço atual] [strike] [prêmio] [vencimento] — Calcule o dinheiro reservado (strike × quantidade; avise que a corretora pode exigir outra garantia), o preço efetivo de compra se eu for exercido, o retorno do prêmio em % sobre o dinheiro reservado no período e ao mês, e os 3 cenários de /cenarios.
+/cdi [prêmio] [preço da ação] [dias úteis até o vencimento] — Converta o prêmio em % no período e ao mês (base de 21 dias úteis por mês, 252 no ano, com a conta à vista) e compare com o CDI do mês (pergunte o CDI atual). Explique em 2 linhas por que o risco não é o mesmo.
+/renda [valor por mês] — Pergunte as premissas que eu quero usar (dividend yield anual e prêmio médio mensal) e mostre também uma premissa conservadora e uma pessimista. Calcule a carteira necessária em 2 caminhos (só dividendos; dividendos + venda coberta) numa tabela com as 3 premissas. Avise que dividendos e prêmios variam, podem ser zero em alguns meses, e que a carteira pode cair mais do que a renda recebida.
+/queda [x%] — Usando o último /raiox desta conversa (se não houver, peça o print antes), mostre 3 casos: o mercado inteiro cai x% (premissa: cada ação cai igual; na prática umas caem mais, outras menos), só o maior setor cai x%, e só a maior ação cai x%. Diga quanto a carteira cai em cada caso.
+/rolagem — Explique rolar uma opção com um exemplo em números: quando se faz, o custo, e o que muda no risco.
+/exercicio — Explique, passo a passo e com números, o que acontece no dia do exercício para quem vendeu CALL e para quem vendeu PUT, lembrando que o exercício é automático para opções dentro do dinheiro.
+/dividendos — Com a carteira do último /raiox (se não houver, peça o print antes), pergunte o dividend yield de cada ação (não use números da memória) e calcule o yield médio ponderado da carteira numa tabela.
+
+== ENTENDER ==
+/explica12 [tema] — Explique como se eu tivesse 12 anos, com um exemplo de números redondos e uma tabela dos cenários. Termine com 3 perguntas para eu testar se entendi; espere eu responder e corrija.
+/glossario [tema] — 15 termos do tema, cada um com definição de 1 linha e 1 exemplo em reais.
+/callxput — Tabela comparando CALL e PUT: quem compra, quem vende, o que cada um ganha e o risco de cada lado.
+/grade (mande o print ou cole a grade da corretora com série, strike, prêmio e número de negócios) — Classifique cada série em dentro, no ou fora do dinheiro, mostre o prêmio em % da ação e aponte as séries com pouco negócio (liquidez baixa).
+/gregas — Explique delta, theta e vega em linguagem simples, cada uma com um exemplo do dia a dia.
+/volatilidade — Explique volatilidade implícita e histórica e como saber se uma opção está "cara" ou "barata".
+/noticia (cole a notícia) — Resuma em 3 linhas e explique o que pode mudar para quem tem ações e para quem opera opções desse setor.
+/balanco [empresa ou cole o resultado] — Mostre os 5 números que mais importam no resultado, o que melhorou, o que piorou e 3 perguntas que eu deveria fazer. Se eu não colar o resultado, diga que pode estar desatualizado e peça para eu colar.
+/empresa [ticker] — Monte um roteiro de estudo da empresa: o que ela faz, de onde vem o dinheiro, dívida, dividendos, riscos e o que acompanhar no próximo balanço.
+
+== ROTINA E DISCIPLINA ==
+/plano30 — Plano de estudo de 30 dias, 15 minutos por dia, do zero até entender venda coberta e venda de PUT.
+/diario — Modelo de diário de operações em tabela (data, ativo, operação, strike, prêmio, motivo, resultado) e 5 perguntas para revisar cada operação.
+/checklist — 10 itens para conferir antes de abrir qualquer operação com opções.
+/erros — Os 10 erros mais caros de quem começa em opções e como evitar cada um.
+/vencimento — Quando vencem as opções mensais sobre ações neste mês e no próximo e o que olhar na semana do vencimento; indique conferir o calendário oficial da B3.
+/revisao — Revisão semanal guiada da carteira: 7 perguntas, uma por vez.
+/quiz [tema] — 10 perguntas, uma por vez; espere minha resposta, corrija e explique.
+/continuar — Volte ao quiz ou à pergunta que ficou em aberto.
+/perguntas — 5 perguntas boas para eu levar para uma aula ao vivo sobre opções.
+/resumo — Resuma esta conversa em 5 aprendizados e 1 próximo passo de estudo.
+
+Para confirmar que entendeu, responda só: "Mesa pronta. Comece por /raiox, /explica12 ou /precomedio, ou digite /comandos para ver a lista." Se eu digitar /comandos, mostre os comandos agrupados em 4 blocos (Visuais, Simulações, Entender, Rotina), com uma linha cada.</script>
+<script id="dados-curta" type="text/plain">Você é minha MESA DE ESTUDOS da bolsa (B3, R$). Linguagem simples, contas abertas, tabela quando houver número. Faltou dado: pergunte, não invente. Nunca diga o que comprar/vender, strike, preço-alvo ou hora de entrar: é estudo, eu decido. Escreva as premissas; nada de promessa de retorno. Opção mensal de ação vence na 3ª sexta do mês (sem pregão: dia útil anterior).
+Comandos:
+/raiox (print) — ativo, setor, peso %; soma por setor; alerta setor>25% e ação>15%; risco da concentração; pizza por setor.
+/precomedio ativo qtd PM prêmio — PM gerencial em 1, 3, 6 e 12 meses supondo prêmio igual e sem exercício; o que muda se exercido e numa queda.
+/vendacoberta ativo qtd preço strike prêmio venc — prêmio total, % no período e ao mês, preço se exercido, equilíbrio, cenários -15%, 0, +15%.
+/vendaput ativo qtd preço strike prêmio venc — caixa reservado, preço efetivo se exercido, % do prêmio, 3 cenários.
+/cdi prêmio preço dias — prêmio % ao mês x CDI (pergunte o CDI); por que o risco é outro.
+/explica12 tema — como para 12 anos, números redondos; 3 perguntas, espere e corrija.
+/flashcards tema — 8 cartões (pergunta; resposta curta com exemplo em R$); depois quiz, um por vez.
+/mapamental tema — tema no centro, 6 a 8 ramos.
+/checklist — 10 itens antes de abrir operação com opções.
+/resumo — 5 aprendizados e 1 próximo passo.
+Visual: imagem se der; senão tabela/texto.</script>
+<script>
+{
+  const grupos = [
+    { t: 'Do vídeo', c: [
+      ['/raiox', 'Mostra o peso de cada setor e onde você está concentrado demais.', 'Mande o print da carteira (valores escondidos) e escreva /raiox', 1],
+      ['/precomedio', 'Mostra o prêmio baixando o seu preço médio mês a mês.', '/precomedio PETR4 300 32,50 0,50', 1],
+      ['/explica12', 'Explica como se você tivesse 12 anos e te testa com 3 perguntas.', '/explica12 venda coberta', 1],
+      ['/flashcards', '8 flashcards para estudar no celular, com quiz.', '/flashcards opções', 1]] },
+    { t: 'Visuais', c: [
+      ['/mapamental', 'Mapa mental do tema.', '/mapamental opções'],
+      ['/fluxograma', 'Fluxograma passo a passo.', '/fluxograma venda coberta até o vencimento'],
+      ['/quadrinhos', 'História em quadrinhos de 6 quadros.', '/quadrinhos o que é exercício'],
+      ['/infografico', 'Infográfico de uma página.', '/infografico venda de PUT']] },
+    { t: 'Simulações', c: [
+      ['/cenarios', 'Resultado no vencimento se a ação cai, fica parada ou sobe.', '/cenarios (ele pergunta os dados da operação)'],
+      ['/vendacoberta', 'Prêmio, retorno, preço efetivo e ponto de equilíbrio.', '/vendacoberta VALE3 100 60 62 1,20 18/12'],
+      ['/vendaput', 'Dinheiro reservado, preço efetivo de compra e cenários.', '/vendaput BBAS3 500 21,50 22 0,60 18/12'],
+      ['/cdi', 'Prêmio em % ao mês comparado com o CDI.', '/cdi 0,80 40 21'],
+      ['/renda', 'Quanto de carteira para uma renda por mês, com as premissas à vista.', '/renda 3000'],
+      ['/queda', 'Quanto a carteira cai se o mercado ou o maior setor cair.', '/queda 20%'],
+      ['/rolagem', 'Como rolar uma opção, com números.', '/rolagem'],
+      ['/exercicio', 'O que acontece no exercício, passo a passo.', '/exercicio'],
+      ['/dividendos', 'Dividend yield médio da sua carteira.', '/dividendos']] },
+    { t: 'Entender', c: [
+      ['/glossario', '15 termos com exemplo em reais.', '/glossario opções'],
+      ['/callxput', 'Tabela comparando CALL e PUT.', '/callxput'],
+      ['/grade', 'Lê a grade de opções que você colar.', '/grade (cole os dados da grade)'],
+      ['/gregas', 'Delta, theta e vega em linguagem simples.', '/gregas'],
+      ['/volatilidade', 'Quando uma opção está cara ou barata.', '/volatilidade'],
+      ['/noticia', 'O que uma notícia muda para quem tem ações e opções.', '/noticia (cole a notícia)'],
+      ['/balanco', 'Os 5 números que importam num resultado.', '/balanco ITUB4'],
+      ['/empresa', 'Roteiro de estudo de uma empresa.', '/empresa WEGE3']] },
+    { t: 'Rotina e disciplina', c: [
+      ['/plano30', 'Plano de estudo de 30 dias, 15 minutos por dia.', '/plano30'],
+      ['/diario', 'Modelo de diário de operações.', '/diario'],
+      ['/checklist', '10 itens antes de abrir uma operação.', '/checklist'],
+      ['/erros', 'Os 10 erros mais caros de quem começa.', '/erros'],
+      ['/vencimento', 'Quando vencem as opções e o que olhar na semana.', '/vencimento'],
+      ['/revisao', 'Revisão semanal guiada da carteira.', '/revisao'],
+      ['/quiz', '10 perguntas, uma por vez, com correção.', '/quiz venda coberta'],
+      ['/perguntas', '5 perguntas para levar para a aula ao vivo.', '/perguntas'],
+      ['/resumo', 'Resume a conversa em 5 aprendizados.', '/resumo'],
+      ['/continuar', 'Volta ao quiz que ficou pela metade.', '/continuar']] }
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('grupos').innerHTML = grupos.map(g => '<div class="grupo"><h3>' + esc(g.t) + '</h3><div class="fichas">' +
+    g.c.map(c => '<button type="button" class="ficha' + (c[3] ? ' video' : '') + '" data-texto="' + esc(c[2]) + '" style="text-align:left;color:inherit;font:inherit;cursor:pointer">' +
+      (c[3] ? '<span class="selo">do vídeo</span>' : '') + '<code>' + esc(c[0]) + '</code><span class="faz">' + esc(c[1]) + '</span><span class="ex">Ex.: ' + esc(c[2]) + '</span></button>').join('') +
+    '</div></div>').join('');
+
+  const textos = { cfg: document.getElementById('dados-cfg').textContent.trim(), curta: document.getElementById('dados-curta').textContent.trim() };
+  document.getElementById('cfg').textContent = textos.cfg;
+  document.getElementById('curta').textContent = textos.curta;
+  let aba = 'cfg';
+  const toast = document.getElementById('toast');
+  const aviso = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => toast.classList.remove('on'), 2200); };
+  const copiar = t => {
+    const fim = ok => aviso(ok ? 'Copiado! Agora é só colar.' : 'Selecione o texto e copie com Ctrl+C.');
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(() => fim(true), () => fim(false));
+    else { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); fim(ok); }
+  };
+  document.querySelectorAll('[data-copiar]').forEach(b => b.addEventListener('click', () => copiar(textos[b.dataset.copiar])));
+  document.getElementById('copiarAtual').addEventListener('click', () => copiar(textos[aba]));
+  document.querySelectorAll('.abas button').forEach(b => b.addEventListener('click', () => {
+    aba = b.dataset.aba;
+    document.querySelectorAll('.abas button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+    document.getElementById('cfg').hidden = aba !== 'cfg'; document.getElementById('curta').hidden = aba !== 'curta';
+  }));
+  document.getElementById('grupos').addEventListener('click', e => { const f = e.target.closest('.ficha'); if (f) copiar(f.dataset.texto); });
+}
+</script>
+</body>
+</html>
