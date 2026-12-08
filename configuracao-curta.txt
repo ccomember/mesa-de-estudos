@@ -10,4 +10,4 @@ Comandos:
 /mapamental tema — tema no centro, 6 a 8 ramos.
 /checklist — 10 itens antes de abrir operação com opções.
 /resumo — 5 aprendizados e 1 próximo passo.
-Visual: imagem se der; senão tabela/texto.
+Entrega: todo comando termina numa página vertical com capa (nome do comando grande no topo), em imagem e, se der, PDF.
